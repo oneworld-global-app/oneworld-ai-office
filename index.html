@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneWorld AI Office</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#070d19;
+ color:#eaf2ff;
+}
+header{
+ padding:24px 18px;
+ background:linear-gradient(135deg,#101e38,#102c50);
+ border-bottom:1px solid #24466c;
+}
+header h1{margin:0;color:#63baff;font-size:25px}
+header p{color:#a9bdd6;font-size:13px}
+main{padding:18px;max-width:900px;margin:auto}
+.panel{
+ background:#101b2d;
+ border:1px solid #243a59;
+ border-radius:14px;
+ padding:17px;
+ margin-bottom:18px;
+}
+h2{font-size:18px;margin-top:0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:12px;
+}
+.employee{
+ background:#14243a;
+ border:1px solid #29486b;
+ padding:15px 10px;
+ border-radius:12px;
+ text-align:center;
+}
+.icon{font-size:30px}
+.employee h3{font-size:14px;margin:9px 0 5px}
+.employee p{font-size:11px;color:#9db3cc;margin:0}
+textarea{
+ width:100%;
+ min-height:100px;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #355477;
+ background:#091321;
+ color:white;
+ font-size:14px;
+ resize:vertical;
+}
+button{
+ background:#1689e8;
+ border:0;
+ border-radius:9px;
+ color:white;
+ padding:12px 18px;
+ font-weight:bold;
+ margin-top:10px;
+ cursor:pointer;
+}
+button:active{opacity:.7}
+.task{
+ background:#0a1525;
+ border:1px solid #29415f;
+ border-radius:9px;
+ padding:12px;
+ margin-top:10px;
+ font-size:13px;
+}
+.status{color:#70c5ff;font-size:12px}
+footer{text-align:center;color:#71859f;padding:20px;font-size:11px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌐 OneWorld AI Office</h1>
+<p>Virtual AI Workspace • Your Digital Production Team</p>
+</header>
+
+<main>
+
+<section class="panel">
+<h2>🏢 Kantor AI</h2>
+<p>Selamat datang di OneWorld AI Office.</p>
+<p class="status">● Sistem tampilan aktif</p>
+</section>
+
+<section class="panel">
+<h2>👨‍💻 Tim AI</h2>
+<div class="grid">
+
+<div class="employee">
+<div class="icon">🤖</div>
+<h3>Director AI</h3>
+<p>Pengarah pekerjaan</p>
+</div>
+
+<div class="employee">
+<div class="icon">🔎</div>
+<h3>Researcher</h3>
+<p>Pencari fakta</p>
+</div>
+
+<div class="employee">
+<div class="icon">✍️</div>
+<h3>Scriptwriter</h3>
+<p>Penulis naskah</p>
+</div>
+
+<div class="employee">
+<div class="icon">🛡️</div>
+<h3>Fact Checker</h3>
+<p>Pemeriksa fakta</p>
+</div>
+
+<div class="employee">
+<div class="icon">🎬</div>
+<h3>Video Producer</h3>
+<p>Produksi video</p>
+</div>
+
+<div class="employee">
+<div class="icon">📊</div>
+<h3>Channel Manager</h3>
+<p>Pengelola YouTube</p>
+</div>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>📋 Berikan Perintah kepada Director AI</h2>
+<textarea id="taskInput" placeholder="Contoh: Buat video YouTube Shorts 60 detik tentang fakta unik luar angkasa."></textarea>
+<button onclick="saveTask()">Kirim Perintah</button>
+<div id="taskList"></div>
+</section>
+
+<section class="panel">
+<h2>📈 Statistik Kantor</h2>
+<p>Jumlah anggota AI: 6</p>
+<p id="taskCount">Jumlah tugas: 0</p>
+<p>Video diterbitkan: 0</p>
+</section>
+
+</main>
+
+<footer>
+OneWorld AI Office • Versi 1.0
+</footer>
+
+<script>
+function getTasks(){
+ return JSON.parse(localStorage.getItem("owo_tasks") || "[]");
+}
+
+function saveTask(){
+ const input=document.getElementById("taskInput");
+ const value=input.value.trim();
+
+ if(!value){
+  alert("Silakan tulis perintah terlebih dahulu.");
+  return;
+ }
+
+ const tasks=getTasks();
+ tasks.unshift(value);
+ localStorage.setItem("owo_tasks",JSON.stringify(tasks));
+
+ input.value="";
+ showTasks();
+}
+
+function showTasks(){
+ const tasks=getTasks();
+ const list=document.getElementById("taskList");
+
+ list.innerHTML=tasks.map((task,index)=>
+  `<div class="task">📌 Tugas ${tasks.length-index}<br>${escapeHTML(task)}</div>`
+ ).join("");
+
+ document.getElementById("taskCount").textContent=
+ "Jumlah tugas: "+tasks.length;
+}
+
+function escapeHTML(text){
+ return text.replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+showTasks();
+</script>
+
+</body>
+</html>
