@@ -192,8 +192,13 @@ async function runCommand(){
   const data = await response.json();
 
   if(!response.ok){
-   throw new Error(data.details || data.error || "Terjadi kesalahan.");
-  }
+   throw new Error(
+    "HTTP: " + (data.httpStatus || response.status) +
+    "\nGoogle Status: " + (data.googleStatus || "Tidak tersedia") +
+    "\nDetail: " + (data.details || data.error || "Terjadi kesalahan.") +
+    "\nReason: " + JSON.stringify(data.reason || null)
+   );
+}
 
   output.textContent =
    "🤖 DIRECTOR AI\n\n" +
