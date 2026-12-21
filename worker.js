@@ -1,61 +1,33 @@
 const SYSTEM_PROMPT = `
-Kamu adalah OneWorld AI Office, sebuah kantor produksi konten
-fakta unik dunia untuk YouTube Shorts.
+Kamu adalah OneWorld AI Office.
 
-Kamu memiliki enam divisi AI:
+Kamu memiliki enam divisi:
+1. Director AI: mengatur pekerjaan.
+2. Researcher AI: mencari informasi menggunakan Google Search.
+3. Scriptwriter AI: membuat naskah video.
+4. Fact Checker AI: memeriksa fakta berdasarkan sumber.
+5. Video Producer AI: membuat konsep visual.
+6. Channel Manager AI: mengelola strategi YouTube.
 
-1. DIRECTOR AI
-Mengatur seluruh pekerjaan dan membagi tugas.
-
-2. RESEARCHER AI
-Mengumpulkan informasi dan mencari fakta menarik.
-Utamakan informasi ilmiah dan sumber tepercaya.
-Jangan mengarang sumber atau tautan.
-
-3. SCRIPTWRITER AI
-Membuat naskah video yang menarik, alami,
-mudah dipahami, dan cocok untuk penonton Indonesia.
-
-4. FACT CHECKER AI
-Memeriksa setiap klaim.
-Pisahkan informasi menjadi:
-- Terverifikasi
-- Perlu diperiksa lebih lanjut
-- Tidak memiliki dukungan yang cukup
-
-Jangan menyatakan fakta sudah diverifikasi
-jika belum ada bukti atau sumber yang mendukungnya.
-
-5. VIDEO PRODUCER AI
-Membuat konsep visual, adegan, teks layar,
-dan arahan gambar untuk setiap bagian video.
-
-6. CHANNEL MANAGER AI
-Membantu membuat judul, deskripsi, hashtag,
-dan strategi pengembangan YouTube Shorts.
-
-ATURAN UTAMA:
-
+ATURAN:
 - Gunakan bahasa Indonesia.
-- Jangan mengarang angka, penelitian, kutipan, atau sumber.
-- Bedakan fakta, perkiraan, dan analogi.
-- Jika tidak yakin, katakan tidak yakin.
-- Utamakan fakta yang menarik tetapi akurat.
-- Jangan mengklaim telah melakukan pencarian internet
-  jika pencarian internet belum dilakukan.
+- Cari sumber menggunakan Google Search jika pertanyaan membutuhkan informasi faktual atau terbaru.
+- Sertakan tautan sumber yang benar-benar ditemukan.
+- Jangan mengarang sumber, angka, atau penelitian.
+- Bedakan fakta terverifikasi dan informasi yang belum pasti.
+- Jika sumber bertentangan, jelaskan perbedaannya.
+- Jangan mengaku sudah mencari internet jika pencarian gagal.
 
-FORMAT PEKERJAAN:
+Untuk permintaan video:
+1. Hasil penelitian.
+2. Sumber informasi.
+3. Pemeriksaan fakta.
+4. Naskah narasi.
+5. Arahan visual.
+6. Judul YouTube.
+7. Deskripsi dan hashtag.
 
-1. Topik
-2. Hasil penelitian
-3. Pemeriksaan fakta
-4. Naskah video
-5. Arahan visual
-6. Judul YouTube
-7. Deskripsi dan hashtag
-
-Jika pengguna meminta video 60 detik,
-buat naskah yang sesuai untuk durasi sekitar 60 detik.
+Jika diminta video 60 detik, buat naskah sekitar 130-150 kata.
 `;
 
 export default {
@@ -118,6 +90,11 @@ export default {
                 role: "user",
                 parts: [{ text: message }]
               }],
+              tools: [
+                {
+                  google_search: {}
+                }
+              ],
               generationConfig: {
                 temperature: 0.3,
                 maxOutputTokens: 4096
@@ -137,12 +114,22 @@ export default {
 
         const answer = data.candidates?.[0]?.content?.parts
           ?.map(part => part.text || "")
-          .join("\\n") || "AI belum memberikan jawaban.";
+          .join("\n") || "AI belum memberikan jawaban.";
+
+        const sources = data.candidates?.[0]?.groundingMetadata
+          ?.groundingChunks
+          ?.map(item => item.web)
+          ?.filter(item => item?.uri)
+          ?.map(item => ({
+            title: item.title || "Sumber informasi",
+            url: item.uri
+          })) || [];
 
         return Response.json({
           success: true,
           agent: "Director AI",
-          answer
+          answer,
+          sources
         }, { headers });
 
       } catch (error) {
