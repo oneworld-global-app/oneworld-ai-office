@@ -4,106 +4,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OneWorld AI Office</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:#070d19;color:#eaf3ff;
-font-family:Arial,sans-serif;
+ margin:0;
+ background:#070d19;
+ color:#eaf3ff;
+ font-family:Arial,sans-serif;
 }
 header{
-padding:20px;background:#0d1930;
-border-bottom:1px solid #183b65;
+ padding:20px;
+ background:#0d1930;
+ border-bottom:1px solid #183b65;
 }
 h1{margin:0;color:#59baff;font-size:25px}
 header p{color:#91a9c8;margin-bottom:0}
 main{padding:18px;max-width:1100px;margin:auto}
 .office{
-background:linear-gradient(145deg,#102b4b,#091322);
-border:1px solid #24517c;border-radius:18px;
-padding:22px;margin-bottom:20px;
-box-shadow:0 0 30px #008cff18;
+ background:linear-gradient(145deg,#102b4b,#091322);
+ border:1px solid #24517c;
+ border-radius:18px;
+ padding:22px;
+ margin-bottom:20px;
+ box-shadow:0 0 30px #008cff18;
 }
 .status{color:#55e5ad;font-size:13px}
 h2{font-size:19px;color:#70c5ff}
 .team{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:12px;margin:15px 0 25px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:15px 0 25px;
 }
 .agent{
-background:#101f34;border:1px solid #254463;
-border-radius:13px;padding:16px;
+ background:#101f34;
+ border:1px solid #254463;
+ border-radius:13px;
+ padding:16px;
 }
 .agent .icon{font-size:30px}
 .agent h3{font-size:15px;margin:8px 0}
 .agent p{font-size:12px;color:#9bb1cc;margin:0}
-button{
-background:#087fd0;color:white;border:0;
-border-radius:9px;padding:12px 16px;
-font-weight:bold;cursor:pointer;
-}
 input{
-width:100%;padding:15px;background:#101d30;
-border:1px solid #315477;color:white;
-border-radius:10px;margin:10px 0;
+ width:100%;
+ padding:15px;
+ background:#101d30;
+ border:1px solid #315477;
+ color:white;
+ border-radius:10px;
+ margin:10px 0;
+ font-size:15px;
 }
+button{
+ background:#087fd0;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:13px 18px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
 #output{
-white-space:pre-wrap;background:#0b1728;
-border:1px solid #24466b;padding:16px;
-border-radius:12px;min-height:100px;
-margin-top:15px;line-height:1.6;
+ white-space:pre-wrap;
+ background:#0b1728;
+ border:1px solid #24466b;
+ padding:16px;
+ border-radius:12px;
+ min-height:100px;
+ margin-top:15px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
 }
 @media(min-width:650px){
-.team{grid-template-columns:repeat(3,1fr)}
+ .team{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🌎 OneWorld AI Office</h1>
 <p>Virtual AI Workspace • Your Digital Production Team</p>
 </header>
 
 <main>
+
 <div class="office">
 <h2>🏢 Kantor AI</h2>
 <p>Selamat datang di OneWorld AI Office.</p>
-<div class="status">● Sistem tampilan aktif</div>
+<div class="status">● Mesin AI terhubung</div>
 </div>
 
 <h2>👨‍💻 Tim AI</h2>
+
 <div class="team">
-<div class="agent"><div class="icon">🤖</div><h3>Director AI</h3><p>Pengarah pekerjaan</p></div>
-<div class="agent"><div class="icon">🔎</div><h3>Researcher</h3><p>Pencari fakta</p></div>
-<div class="agent"><div class="icon">✍️</div><h3>Scriptwriter</h3><p>Penulis naskah</p></div>
-<div class="agent"><div class="icon">🛡️</div><h3>Fact Checker</h3><p>Pemeriksa fakta</p></div>
-<div class="agent"><div class="icon">🎬</div><h3>Video Producer</h3><p>Produksi video</p></div>
-<div class="agent"><div class="icon">📊</div><h3>Channel Manager</h3><p>Pengelola YouTube</p></div>
+<div class="agent">
+<div class="icon">🤖</div>
+<h3>Director AI</h3>
+<p>Pengarah pekerjaan</p>
+</div>
+
+<div class="agent">
+<div class="icon">🔎</div>
+<h3>Researcher</h3>
+<p>Pencari fakta</p>
+</div>
+
+<div class="agent">
+<div class="icon">✍️</div>
+<h3>Scriptwriter</h3>
+<p>Penulis naskah</p>
+</div>
+
+<div class="agent">
+<div class="icon">🛡️</div>
+<h3>Fact Checker</h3>
+<p>Pemeriksa fakta</p>
+</div>
+
+<div class="agent">
+<div class="icon">🎬</div>
+<h3>Video Producer</h3>
+<p>Produksi video</p>
+</div>
+
+<div class="agent">
+<div class="icon">📊</div>
+<h3>Channel Manager</h3>
+<p>Pengelola YouTube</p>
+</div>
 </div>
 
 <div class="office">
 <h2>📋 Berikan Perintah kepada Director AI</h2>
-<input id="command" placeholder="Contoh: Buat video fakta unik tentang laut...">
-<button onclick="runCommand()">Kirim Perintah</button>
-<div id="output">Director AI siap menerima perintah.</div>
+
+<input
+ id="command"
+ type="text"
+ placeholder="Contoh: Buat video fakta unik tentang laut selama 60 detik..."
+>
+
+<button id="sendButton" onclick="runCommand()">
+Kirim Perintah
+</button>
+
+<div id="output">🤖 Director AI siap menerima perintah.</div>
 </div>
+
 </main>
 
 <script>
-function runCommand(){
-const command=document.getElementById("command").value.trim();
-const output=document.getElementById("output");
+const API_URL =
+"https://oneworld-ai-office.ramsonmanalu28.workers.dev/api/chat";
 
-if(!command){
-output.textContent="Silakan masukkan perintah terlebih dahulu.";
-return;
+async function runCommand(){
+
+ const input = document.getElementById("command");
+ const output = document.getElementById("output");
+ const button = document.getElementById("sendButton");
+
+ const command = input.value.trim();
+
+ if(!command){
+  output.textContent = "Silakan masukkan perintah terlebih dahulu.";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Sedang bekerja...";
+ output.textContent = "🤖 Director AI sedang berpikir...\n\nMohon tunggu.";
+
+ try{
+
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    message:command
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.details || data.error || "Terjadi kesalahan.");
+  }
+
+  output.textContent =
+   "🤖 DIRECTOR AI\n\n" +
+   data.answer;
+
+ }catch(error){
+
+  output.textContent =
+   "⚠️ Gagal menghubungi mesin AI.\n\n" +
+   error.message;
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "Kirim Perintah";
+
+ }
 }
 
-output.textContent=
-"🤖 Director AI menerima perintah:\n\n"+
-command+
-"\n\nStatus: Perintah diterima.\n"+
-"Menunggu koneksi mesin AI untuk menjalankan tugas.";
-}
+document.getElementById("command")
+.addEventListener("keydown",function(event){
+ if(event.key === "Enter"){
+  runCommand();
+ }
+});
 </script>
+
 </body>
 </html>
