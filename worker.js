@@ -106,11 +106,14 @@ export default {
         const data = await result.json();
 
         if (!result.ok) {
-          return Response.json({
-            error: "Gemini gagal memproses perintah.",
-            details: data.error?.message || "Kesalahan API Gemini."
-          }, { status: 502, headers });
-        }
+  return Response.json({
+    error: "Gemini gagal memproses perintah.",
+    httpStatus: result.status,
+    googleStatus: data.error?.status || null,
+    details: data.error?.message || "Kesalahan API Gemini.",
+    reason: data.error?.details || null
+  }, { status: 502, headers });
+}
 
         const answer = data.candidates?.[0]?.content?.parts
           ?.map(part => part.text || "")
